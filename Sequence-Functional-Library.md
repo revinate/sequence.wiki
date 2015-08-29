@@ -61,11 +61,11 @@ This allows you to filter out keys or values based upon some condition.
 #### Reduce
 This allows you to convert the entire sequence into something.  This one take some getting used to, but is super powerful.  The function *Signature* for all reduce functions is `function ($target, $value, $key)` 
 
-- **reduce($init, function($target, $value, $key))** - traverses all values in the Sequence and 
+- **reduce($init, $function)** - traverses all values in the Sequence applies $function.  Signature: `function($target, $value, $key)`
 - **to_a()** - converts the entire sequence into an array.  This is a form of reduce, but it is implemented using *iterator_to_array* for speed.
-- **walk(function($value, $key))** - traverses all values in the Sequence and calls the given function.
-- **first(function($value, $key))** - returns the first value where the give function returns true
-- **firstKey(function($key, $value))** -- returns the first value where the given function returns true
+- **walk()** - traverses all values in the Sequence and calls the given function.  Signature: `function($value, $key)`
+- **first()** - returns the first value where the give function returns true. Signature: `function($value, $key)`
+- **firstKey()** -- returns the first value where the given function returns true. Signature: `function($key, $value)`
 
 
 ### Traversing a sequence:
