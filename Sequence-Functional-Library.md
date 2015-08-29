@@ -49,6 +49,14 @@ This allows you to change the value or key into something different.  For exampl
 - **mapKeys** - sets a new key based upon result returned by the given function. Signature: `function ($key, $value)`
 - **keyBy** - is an alias for **mapKeys** but with the signature flipped.  Signature: `function ($value, $key)`
 - **pluck()** - this is just an alias for `->map(fn\fnPluck())`
+- **keys()** - extracts the keys from the Sequence
+- **values()** -- extracts the values from the Sequence, the keys become numeric starting at 0.
+- **sort()** -- sorts values in the Sequence.
+- **asort()** -- uses asort to sort the values in the Sequence.
+- **sortKeys()** -- sorts the Sequence by the keys.
+- **groupBy()** -- groups the Sequence values.
+- **flatten()** -- flattens the Sequence values
+- **flattenOnce()** -- flattens the Sequence values one level. 
 
 #### Filter
 This allows you to filter out keys or values based upon some condition.
