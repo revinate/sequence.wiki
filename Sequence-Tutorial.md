@@ -11,7 +11,7 @@ If you are not used to programming in this way, Sequence can take a bit of getti
 
 ### Code Samples
 
-All code samples and data can be found here: Link
+All code samples and data can be found here: [Tutorial Code](https://github.com/revinate/sequence/tree/master/Tutorial)
 
 ## Installing Sequence
 
@@ -108,8 +108,9 @@ The easiest way to learn to use Sequence is to see code examples.
 
 #### Sequence Explained ####
 
-| **Sequence::make($employees)** | -- this will create a Sequence object out of the $employees array. |
-| **->pluck('firstName')** | -- extract the field called *firstName* from the employee record. |
-| **->to_a();** | -- convert the Sequence back into an array. |
-
+| Statement | Explanation |
+| ------- | -------- |
+| `Sequence::make($employees)` | this will create a Sequence object out of the $employees array. |
+| `->pluck('firstName')` | extract the field called *firstName* from the employee record. |
+| `->to_a();` | convert the Sequence back into an array. |
 
