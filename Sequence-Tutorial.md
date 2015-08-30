@@ -59,7 +59,7 @@ The easiest way to learn to use Sequence is to see code examples.
       {"firstName":"Mary", "lastName":"Cortes", "employeeId":130, "dateOfBirth":"1980-05-03"}
     ]}
 
-**Example *foreach***
+**Example _foreach_**
 
     // Get a list of employees foreach
     $names = array();
@@ -68,7 +68,7 @@ The easiest way to learn to use Sequence is to see code examples.
     }
     print_r($names);
 
-**Example *Sequence***
+**Example _Sequence_**
 
     // Using a sequence
     $names2 = Sequence::make($employees)
