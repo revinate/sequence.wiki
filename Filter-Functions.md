@@ -4,11 +4,13 @@
 |--------|---------|-----------|
 | fnClean() | function\($v\) | Alias for **fnIsNotEmpty\(\)** |
 | fnImplements($interface) | function\($v\) | Returns _true_ if **$v** implements **$interface** |
+| fnInstanceOf($className) | function\($v\) | Returns _true_ if **$v** is an instance of **$className** |
 | fnIsEmpty() | function\($v\) | Returns _true_ if **$v** is empty, otherwise _false_.  |
 | fnIsEqual($value) | function\($v\) | Returns _true_ if **$value** is equal to **$v** |
 | fnIsEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is exactly equal to **$v**, same as using a `===` comparison. |
 | fnIsInArray(array $array) | function\($v\) | Returns _true_ if **$v** is in **$array** |
 | fnIsInMap\(array $map\) | function\($v\) | Returns _true_ if **$map** has a key that matches **$v**. |
+| fnIsNot() | function\($v\) | Returns _true_ if **$v** is falsy, otherwise _false_.  |
 | fnIsNotEmpty\(\) | function\($v\) | Returns _true_ if **$v** is **NOT** empty, otherwise _false_.  |
 | fnIsNotEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v** |
 | fnIsNotEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v**, same as using a `!==` comparison. |
