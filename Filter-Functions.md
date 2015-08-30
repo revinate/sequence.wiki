@@ -1,14 +1,14 @@
 # Filter Functions
 
-|Function|Signature|Description of the generated function |
+|Function|Return<br>Function<br>Signature|Description of the generated function |
 |--------|---------|-----------|
 | fnClean() | function\($v\) | Alias for **fnIsNotEmpty\(\)** |
 | fnImplements($interface) | function\($v\) | Returns _true_ if **$v** implements **$interface** |
 | fnIsEmpty() | function\($v\) | Returns _true_ if **$v** is empty, otherwise _false_.  |
 | fnIsEqual($value) | function\($v\) | Returns _true_ if **$value** is equal to **$v** |
 | fnIsEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is exactly equal to **$v**, same as using a `===` comparison. |
-| fnIsInArray() | function\($v\) | Returns _true_ if **$v** is an array |
-| fnIsInMap\($map\) | function\($v\) | Returns _true_ if **$map** has a key that matches **$v**. |
+| fnIsInArray(array $array) | function\($v\) | Returns _true_ if **$v** is in **$array** |
+| fnIsInMap\(array $map\) | function\($v\) | Returns _true_ if **$map** has a key that matches **$v**. |
 | fnIsNotEmpty\(\) | function\($v\) | Returns _true_ if **$v** is **NOT** empty, otherwise _false_.  |
 | fnIsNotEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v** |
 | fnIsNotEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v**, same as using a `!==` comparison. |
