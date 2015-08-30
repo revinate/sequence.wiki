@@ -86,3 +86,6 @@ Things that will traverse a sequence:
 - **reduce()**      - convert all the items in the sequence into a single object.
 - **walk()**        - for each item in the sequence, apply a function.  The return value is ignored. 
 - **flattenOnceNow()** - like flattenOnce, but it does it immediately. 
+
+## Reference
+- [Filters](https://github.com/revinate/sequence/wiki/Filter-Functions)
