@@ -14,6 +14,7 @@ Sequence was developed to provide a functional approach to working with arrays a
 ## Namespaces
 * Classes -- `\Revinate\Sequence`
 * Helper functions -- `\Revinate\Sequence\fn`
+
 ### Use
 To make things easier, the following **use** statements are suggested.  All examples will assume that these are in place.
 
