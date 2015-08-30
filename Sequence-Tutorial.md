@@ -68,20 +68,6 @@ The easiest way to learn to use Sequence is to see code examples.
     }
     print_r($names);
 
-**Output**
-
-    Array
-    (
-        [0] => John
-        [1] => Anna
-        [2] => Peter
-        [3] => Paula
-        [4] => Paul
-        [5] => Liz
-        [6] => Tim
-        [7] => Mary
-    )
-
 **Example *Sequence***
 
     // Using a sequence
@@ -93,6 +79,7 @@ The easiest way to learn to use Sequence is to see code examples.
 
 
 **Output**
+Both code snippets will have the same output:
 
     Array
     (
