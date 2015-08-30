@@ -2,106 +2,19 @@
 
 |Function|Signature|Description of the generated function |
 |--------|---------|-----------|
-| fnIsNotEmpty\(\) | function\($v\) | Returns _true_ if $v is empty, otherwise _false_.  |
-| fnIsSet\(\) | function\($v\) | | 
+| fnIsNotEmpty\(\) | function\($v\) | Returns _true_ if **$v** is **NOT** empty, otherwise _false_.  |
+| fnIsSet\(\) | function\($v\) | Returns _true_ if **$v** is set, otherwise _false_. | 
 | fnClean() | function\($v\) | Alias for **fnIsNotEmpty\(\)** |
-| fnIsEmpty() function\($v\) | | |
-| fnIsInMap\(\$map\) | function\($v\) | Returns _true_ if *$map* has a key that matches *$v*. |
-| fnIsNotInMap($map) | function\($v\) | Returns _false_ if *$map* has a key that matches *$v*. |
-
-
- *
- * @param array|ArrayAccess $map
- * @return callable
- */
-function fnIsNotInMap($map) {
-    $fnInMap = fnIsInMap($map);
-    return function ($v) use ($fnInMap) { return ! $fnInMap($v); };
-}
-
-/**
- * Generates a function that returns true if a value is equal
- *
- * @param $value
- * @return callable
- */
-function fnIsEqual($value) {
-    return function ($v) use ($value) { return $value == $v; };
-}
-
-/**
- * Generates a function that returns true if a value is equal
- *
- * @param $value
- * @return callable
- */
-function fnIsEqualEqual($value) {
-    return function ($v) use ($value) { return $value === $v; };
-}
-
-/**
- * Generates a function that returns true if a value is not equal
- *
- * @param $value
- * @return callable
- */
-function fnIsNotEqual($value) {
-    return function ($v) use ($value) { return $value != $v; };
-}
-
-
-/**
- * Generates a function that returns true if a value is not equal
- *
- * @param $value
- * @return callable
- */
-function fnIsNotEqualEqual($value) {
-    return function ($v) use ($value) { return $value !== $v; };
-}
-
-
-/**
- * Generates a function that returns true if a value is numeric
- *
- * @return callable
- */
-function fnIsNumeric() {
-    return function ($v) { return is_numeric($v); };
-}
-
-/**
- * @param $array
- * @return callable
- */
-function fnIsInArray($array) {
-    return function ($v) use ($array) { return in_array($v, $array); };
-}
-
-/**
- * @param $array
- * @return callable
- */
-function fnIsNotInArray($array) {
-    return function ($v) use ($array) { return ! in_array($v, $array); };
-}
-
-/**
- * Generate a function that returns true if an object implements an interface
- *
- * @param $className
- * @return callable
- */
-function fnImplements($className) {
-    return function ($v) use ($className) { return class_implements($v, $className); };
-}
-
-/**
- * Generate a function that returns true if a value is an object
- *
- * @return callable
- */
-function fnIsObject() {
-    return function ($v) { return is_object($v); };
-}
+| fnIsEmpty() | function\($v\) | Returns _true_ if **$v** is empty, otherwise _false_.  |
+| fnIsInMap\($map\) | function\($v\) | Returns _true_ if **$map** has a key that matches **$v**. |
+| fnIsNotInMap($map) | function\($v\) | Returns _false_ if **$map** has a key that matches **$v**. |
+| fnIsEqual($value) | function\($v\) | Returns _true_ if **$value** is equal to **$v** |
+| fnIsEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is exactly equal to **$v**, same as using a `===` comparison. |
+| fnIsNotEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v** |
+| fnIsNotEqualEqual($value) | function\($v\) | Returns _true_ if **$value** is not equal to **$v**, same as using a `!==` comparison. |
+| fnIsNumeric() | function\($v\) | Returns _true_ if **$v** is numeric |
+| fnIsInArray() | function\($v\) | Returns _true_ if **$v** is an array |
+| fnIsNotInArray() | function\($v\) | Returns _true_ if **$v** is NOT an array |
+| fnImplements($interface) | function\($v\) | Returns _true_ if **$v** implements **$interface** |
+| fnIsObject() | function\($v\) | Returns _true_ if **$v** is an object |
 
