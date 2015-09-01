@@ -18,8 +18,10 @@ Sequence was developed to provide a functional approach to working with arrays a
 ### Use
 To make things easier, the following **use** statements are suggested.  All examples will assume that these are in place.
 
+```php
     use \Revinate\Sequence\Sequence;
     use \Revinate\Sequence\fn as fn;
+```
 
 # Sequence Class
 At its root, Sequence is just an IteratorIterator with some functional methods.  It is these methods that make Sequence useful.
@@ -30,15 +32,19 @@ Use the `Sequence::make()` factory function to easily create a Sequence from an 
 
 Example:
 
+```php
     $resultsById = Sequence::make($queryResults)->keyBy('id')->to_a();
+```
 
 ### Using `new Sequence()`
 It is a little bit more complicated to create a Sequence using `new` because you must first have an Iterator.
 
+```php
     $array = array(array('id'=>31415926,...),...);
     $iter = new \ArrayIterator($array);
     $seq = new Sequence($iter);
     $resultsById = $seq->keyBy('id')->to_a();
+```
 
 ### The Methods:
 There is a basic set of things you can do to a sequence: map, filter, and reduce.  The other methods are really just specialized versions of these operations.  These methods take functions as parameters that will be applied to the data in the Sequence.  In general functions have the following signature: `function ($value, $key)` and return a value.
