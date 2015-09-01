@@ -19,6 +19,7 @@ All code samples and data can be found here: [Tutorial Code](https://github.com/
 
 To install Sequence via composer, add the following revinate/sequence to your *composer.json* file.
 
+```JSON
     "repositories": [
         {
             "name": "revinate/sequence",
@@ -29,14 +30,16 @@ To install Sequence via composer, add the following revinate/sequence to your *c
     "require": {
         "revinate/sequence": "~0.3"
     },
-
+```
 
 ### Using Sequence in your source code
 
 To get the most out of the Sequence library, include the follow **use** statements at the top of your files:
 
+```PHP
     use Revinate\Sequence\Sequence;
     use Revinate\Sequence\fn as fn;
+```
 
 ## Loops
 
@@ -48,6 +51,7 @@ The easiest way to learn to use Sequence is to see code examples.
 
 **Sample JSON Data**
 
+```JSON
     {"employees":[
       {"firstName":"John", "lastName":"Doe", "employeeId":42, "dateOfBirth":"1975-05-22"},
       {"firstName":"Anna", "lastName":"Smith", "employeeId":35, "dateOfBirth":"1989-02-01"},
@@ -58,25 +62,29 @@ The easiest way to learn to use Sequence is to see code examples.
       {"firstName":"Tim", "lastName":"Jones", "employeeId":22, "dateOfBirth":"1991-06-18"},
       {"firstName":"Mary", "lastName":"Cortes", "employeeId":130, "dateOfBirth":"1980-05-03"}
     ]}
+```
 
 **Example _foreach_**
 
+```PHP
     // Get a list of employees foreach
     $names = array();
     foreach ($employees as $employee) {
         $names[] = $employee['firstName'];
     }
     print_r($names);
+```
 
 **Example _Sequence_**
 
+```PHP
     // Using a sequence
-    $names2 = Sequence::make($employees)
-        ->pluck('firstName')
-        ->to_a();
+    $names2 = Sequence::make($employees)    // construct a sequence
+        ->pluck('firstName')                // extract the value from 'firstName'
+        ->to_a();                           // convert it back into an array.
 
     print_r($names2);
-
+```
 
 **Output**
 Both code snippets will have the same output:
