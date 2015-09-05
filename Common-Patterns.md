@@ -2,23 +2,34 @@
 
 ### Extract a value
 
-```php
-$employees = SampleDataLoader::getEmployees(true);
+Making a list of ids from an array of records is quite common.  Here are two approaches.
 
+```php
 $employeeIds = Sequence::make($employees)   // make the array into a Sequence
     ->pluck('employeeId')                   // Extract the employee id
     ->to_a();                               // Convert it into an array
-
-print_r($employeeIds);
 ```
 
+Behind the scenes, `->pluck('fieldName')` is just an alias for `->map(fn\fnPluck('fieldName')`:
 
 ```php
-$employees = SampleDataLoader::getEmployees(true);
-
 $employeeIds = Sequence::make($employees)   // make the array into a Sequence
-->map(fn\fnPluck('employeeId'))             // Extract the employee id
-->to_a();                                   // Convert it into an array
-
-print_r($employeeIds);
+    ->map(fn\fnPluck('employeeId'))         // Extract the employee id
+    ->to_a();                               // Convert it into an array
 ```
+
+### Index an array by a field value
+
+```php
+$employeeIds = Sequence::make($employees)   // make the array into a Sequence
+    ->keyBy(fn\fnPluck('employeeId'))       // Extract the employee id as assign it to the key
+    ->to_a();                               // Convert it into an array
+```
+
+### Extract the keys
+
+
+
+## Sorting
+
+### sort by a field
