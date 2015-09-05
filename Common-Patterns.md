@@ -32,4 +32,19 @@ $employeeIds = Sequence::make($employees)   // make the array into a Sequence
 
 ## Sorting
 
-### sort by a field
+### Sort by a field
+
+```php
+$employeesSortedById = Sequence::make($employees)   // make the array into a Sequence
+    ->sort(fn\fnCompareField('employeeId'))         // sort the employees by their id
+    ->to_a();
+```
+
+
+### Sort by a field reverse
+
+```php
+$employeesSortedById = Sequence::make($employees)   // make the array into a Sequence
+    ->sort(fn\fnCompareFieldRev('employeeId'))      // sort the employees by their id in reverse order
+    ->to_a();
+```
