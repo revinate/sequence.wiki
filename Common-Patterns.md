@@ -1,5 +1,11 @@
 # Common Programming Patterns Using Sequence
 
+## Table of Content
+- [Basic Patterns](#Basic)
+- [Sorting](#Sorting)
+
+## Basic
+
 ### Extract a value
 
 Making a list of ids from an array of records is quite common.  Here are two approaches.
