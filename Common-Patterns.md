@@ -10,7 +10,7 @@ $employeeIds = Sequence::make($employees)   // make the array into a Sequence
     ->to_a();                               // Convert it into an array
 ```
 
-Behind the scenes, `->pluck('fieldName')` is just an alias for:
+Behind the scenes, `->pluck('fieldName')` is just an alias for:<br>
  `->map(fn\fnPluck('fieldName')`
 
 ```php
@@ -29,7 +29,37 @@ $employeeIds = Sequence::make($employees)   // make the array into a Sequence
 
 ### Extract the keys
 
+The easiest way to get the keys from an array or iterator:
+```php
+$keys = Sequence::make($peopleKeyedById)    // make the array|iterator into a Sequence
+    ->keys()                                // get the keys
+    ->to_a();
+```
 
+Using a Closure function (_Note:_ `->map` passes the key in as the second parameter):
+```php
+$keys = Sequence::make($peopleKeyedById)    // make the array|iterator into a Sequence
+    ->map(function ($value, $key) {         // write a Closure to extract $key
+        return $key;
+    })
+    ->values()                              // Re-key starting with 0
+    ->to_a();
+```
+
+A more sophisticated way that shows some useful functions:
+```php
+$keys = Sequence::make($peopleKeyedById)
+    ->map(fn\fnSwapParamsPassThrough(fn\fnIdentity()))
+    ->values()
+    ->to_a();
+```
+`fnSwapParamsPassThrough` will swap the $value and $key param and call `fnIdentity`.
+`fnIdentity` returns the first parameter.
+
+```php
+$fn = fn\fnIdentity();
+$true = $fn(101) === 101;
+```
 
 ## Sorting
 
@@ -68,7 +98,7 @@ $employeesSortedById = Sequence::make($employees)   // make the array into a Seq
     ->to_a();
 ```
 
-Warning: `sort` does NOT preserve numeric keys, the following will NOT be keyed by _employeeId_:
+**Warning:** `sort` does NOT preserve numeric keys, the following will NOT be keyed by _employeeId_:
 ```php
 $employeesSortedById = Sequence::make($employees)   // make the array into a Sequence
     ->keyBy(fn\fnPluck('employeeId'))               // key by the employee id
