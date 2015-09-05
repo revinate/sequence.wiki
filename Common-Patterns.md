@@ -1,8 +1,8 @@
 # Common Programming Patterns Using Sequence
 
 ## Table of Content
-- [Basic Patterns](#Basic)
-- [Sorting](#Sorting)
+- [Basic Patterns](#basic)
+- [Sorting](#sorting)
 
 ## Basic
 
