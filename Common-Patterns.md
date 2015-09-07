@@ -33,7 +33,7 @@ $employeeIds = Sequence::make($employees)   // make the array into a Sequence
     ->to_a();                               // Convert it into an array
 ```
 
-### Extract the keys
+### Extract array keys
 
 The easiest way to get the keys from an array or iterator:
 ```php
@@ -104,7 +104,7 @@ $employeesSortedById = Sequence::make($employees)   // make the array into a Seq
     ->to_a();
 ```
 
-**Warning:** `sort` does NOT preserve numeric keys, the following will NOT be keyed by _employeeId_:
+**Warning:** `sort` does NOT preserve numeric keys, if you need to preserve the keys, use `asort`. The following will NOT be keyed by _employeeId_:
 ```php
 $employeesSortedById = Sequence::make($employees)   // make the array into a Sequence
     ->keyBy(fn\fnPluck('employeeId'))               // key by the employee id
