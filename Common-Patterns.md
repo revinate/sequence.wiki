@@ -17,7 +17,7 @@ $employeeIds = Sequence::make($employees)   // make the array into a Sequence
 ```
 
 Behind the scenes, `->pluck('fieldName')` is just an alias for:<br>
- `->map(fn\fnPluck('fieldName')`
+ `->map(fn\fnPluck('fieldName'))`
 
 ```php
 $employeeIds = Sequence::make($employees)   // make the array into a Sequence
