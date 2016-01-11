@@ -20,7 +20,7 @@ To make things easier, the following **use** statements are suggested.  All exam
 
 ```php
     use \Revinate\Sequence\Sequence;
-    use \Revinate\Sequence\fn as fn;
+    use \Revinate\Sequence\fn;
 ```
 
 # Sequence Class
